@@ -1,5 +1,9 @@
 # Kelvin | Support inbox review
 
+**[Open the live demo](https://kelvin-inbox.vercel.app/)**
+
+The public demo uses short summaries of the synthetic emails and includes all 24 routing decisions. Reviews stay in your tab until exported. No emails are sent.
+
 [Client note](CLIENT.md) · [Screen recording](demo.mp4) · [All 24 decisions](results.json)
 
 Run from the repository root with Python 3.10+ and the standard library.
