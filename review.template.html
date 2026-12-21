@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Kelvin · Inbox review</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6f8;
+      color: #152b3c;
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+    }
+    header,
+    nav,
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      background: #112d3c;
+      color: white;
+      padding: 16px 5%;
+      gap: 22px;
+    }
+    strong {
+      font-size: 21px;
+      letter-spacing: -1px;
+    }
+    small,
+    label {
+      color: #526779;
+      font-size: 13px;
+    }
+    header small {
+      color: #b4d8da;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #d4dfe5;
+      border-radius: 7px;
+      padding: 8px 13px;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 550;
+      font-size: 14px;
+    }
+    button:hover {
+      border-color: #14847e;
+      background: #eefaf8;
+    }
+    header button,
+    .primary,
+    nav .active {
+      background: #08776f;
+      border-color: #08776f;
+      color: white;
+    }
+    header button:hover,
+    .primary:hover {
+      background: #085f5a;
+    }
+    .push {
+      margin-left: auto;
+    }
+    main {
+      width: min(90%, 1240px);
+      margin: 26px auto;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: 28px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 22px;
+      line-height: 1.3;
+    }
+    nav {
+      margin: 18px 0;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 36% 1fr;
+      background: white;
+      border: 1px solid #dce3e8;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    aside {
+      max-height: 72vh;
+      overflow: auto;
+      border-right: 1px solid #dae2e6;
+    }
+    aside button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid #e5ebee;
+      border-radius: 0;
+      padding: 15px 18px;
+    }
+    aside b {
+      display: block;
+      margin: 6px 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    aside .active {
+      background: #eaf7f5;
+      box-shadow: inset 4px 0 #08776f;
+    }
+    i {
+      font: 600 12px system-ui;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: #edf1f6;
+      color: #47596b;
+    }
+    .Urgent {
+      background: #ffe1df;
+      color: #a82723;
+    }
+    .Priority {
+      background: #fff1d8;
+      color: #8f5105;
+    }
+    .Draft {
+      background: #d9f5eb;
+      color: #07604c;
+    }
+    article {
+      padding: 26px 32px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    article .line {
+      margin-bottom: 14px;
+    }
+    .box {
+      background: #f2f6f8;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 18px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #dfe5e9;
+      margin: 20px 0;
+    }
+    textarea {
+      width: 100%;
+      min-height: 98px;
+      display: block;
+      margin: 6px 0 14px;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+    }
+    label input,
+    label select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      font-size: 15px;
+    }
+    @media (max-width: 780px) {
+      section {
+        display: block;
+      }
+      aside {
+        max-height: 230px;
+        border-bottom: 2px solid #dae2e6;
+      }
+      article {
+        padding: 18px;
+      }
+      nav input {
+        width: 100%;
+      }
+      header {
+        gap: 10px;
+      }
+      header small {
+        width: 100%;
+      }
+      main {
+        width: 94%;
+      }
+    }
+  </style>
+  <header>
+    <strong>Kelvin</strong> Customer operations
+    <small>Offline replay · Sending disabled</small
+    ><button class="push" id="download">Export reviews</button>
+  </header>
+  <main>
+    <div class="line">
+      <h1>Inbox review</h1>
+      <span id="progress" class="push"></span>
+    </div>
+    <small id="stamp"></small>
+    <nav>
+      <span class="line" id="filters"></span
+      ><input
+        class="push"
+        id="search"
+        type="search"
+        placeholder="Search messages or tickets"
+        aria-label="Search"
+      />
+    </nav>
+    <section>
+      <aside id="list"></aside>
+      <article id="detail"></article>
+    </section>
+    <small
+      >Reviews stay in this tab until reload. Export before closing. No external
+      systems are updated.</small
+    >
+  </main>
+  <script type="application/json" id="data">
+    __DATA__
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const { messages, snapshot } = JSON.parse($("data").textContent);
+    const queues = ["Urgent", "Priority", "Review", "Draft", "Redirect"];
+    const rows = messages.sort(
+      (a, b) => queues.indexOf(a.queue) - queues.indexOf(b.queue),
+    );
+    const reviews = new Map(),
+      edits = new Map();
+    let filter = "All",
+      selected = rows[0]?.id;
+    const esc = (s) =>
+      String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const badge = (r) => '<i class="' + r.queue + '">' + r.queue + "</i>";
+    $("stamp").textContent =
+      "Ticket snapshot · " +
+      snapshot.slice(0, 10) +
+      " at " +
+      snapshot.slice(11, 16) +
+      " IST   /   Verify sender and current status before replying.";
+    function render() {
+      const matches = (r) =>
+        $("search")
+          .value.trim()
+          .toLowerCase()
+          .split(/\s+/)
+          .every((s) =>
+            [r.id, r.reference, r.owner, r.subject, r.body]
+              .join(" ")
+              .toLowerCase()
+              .includes(s),
+          );
+      const visible = rows.filter(
+        (r) => (filter === "All" || r.queue === filter) && matches(r),
+      );
+      $("progress").textContent =
+        reviews.size + " of " + rows.length + " reviewed";
+      $("filters").replaceChildren();
+      for (const q of ["All", ...queues]) {
+        const b = document.createElement("button");
+        b.textContent =
+          q + " " + rows.filter((r) => q === "All" || q === r.queue).length;
+        b.className = q === filter ? "active" : "";
+        b.onclick = () => {
+          filter = q;
+          selected = null;
+          $("list").scrollTop = 0;
+          render();
+        };
+        $("filters").append(b);
+      }
+      const r = visible.find((x) => x.id === selected) || visible[0];
+      selected = r?.id;
+      $("list").replaceChildren();
+      for (const x of visible) {
+        const b = document.createElement("button");
+        b.className = x === r ? "active" : "";
+        b.innerHTML =
+          badge(x) +
+          " <small>" +
+          esc(x.id) +
+          " · " +
+          x.received.slice(11, 16) +
+          (reviews.has(x.id) ? " ✓ reviewed" : "") +
+          "</small><b>" +
+          esc(x.subject) +
+          "</b><small>" +
+          esc(x.owner) +
+          " · " +
+          esc(x.reference || "No single SR") +
+          "</small>";
+        b.onclick = () => {
+          selected = x.id;
+          render();
+        };
+        $("list").append(b);
+      }
+      if (!r) {
+        $("detail").textContent = "No matching messages.";
+        return;
+      }
+      const t = r.ticket,
+        edit = edits.get(r.id) || r;
+      const evidence = t
+        ? [
+            t.ticket,
+            t.product,
+            t.status.replaceAll("_", " "),
+            t.visit_date,
+            t.slot,
+          ]
+            .filter(Boolean)
+            .join(" · ")
+        : r.reference
+          ? "No unique match for " + r.reference
+          : "No single service reference";
+      $("detail").innerHTML =
+        '<div class="line">' +
+        badge(r) +
+        " " +
+        esc(r.owner) +
+        '<small class="push">' +
+        esc(r.id) +
+        " · " +
+        r.received.slice(11, 16) +
+        " IST</small></div>" +
+        "<h2>" +
+        esc(r.subject) +
+        "</h2><p>" +
+        esc(r.body) +
+        '</p><div class="box"><small>Ticket evidence</small><div>' +
+        esc(evidence) +
+        "</div></div>" +
+        "<b>Next step</b><p>" +
+        esc(r.action) +
+        '</p><div id="related"></div><hr>' +
+        (r.draft
+          ? '<label>Suggested reply<textarea id="reply">' +
+            esc(edit.draft) +
+            "</textarea></label>"
+          : "") +
+        '<label>Assign to<select id="owner"></select></label><label>Review note<input id="note" placeholder="Reason for a correction or handoff"></label>' +
+        '<button class="primary" id="save">Save review</button> <small role="status" id="state"></small>';
+      for (const id of r.related) {
+        const b = document.createElement("button");
+        b.textContent = "Related · " + id;
+        b.onclick = () => {
+          filter = "All";
+          $("search").value = "";
+          selected = id;
+          render();
+          $("list")
+            .querySelector(".active")
+            .scrollIntoView({ block: "nearest" });
+        };
+        $("related").append(b);
+      }
+      for (const name of new Set(rows.map((x) => x.owner)))
+        $("owner").add(new Option(name, name));
+      $("owner").value = edit.owner;
+      $("note").value = edit.note || "";
+      $("state").textContent = reviews.has(r.id)
+        ? "Saved locally"
+        : edits.has(r.id)
+          ? "Unsaved changes"
+          : "";
+      function read() {
+        return {
+          id: r.id,
+          owner: $("owner").value,
+          note: $("note").value,
+          draft: $("reply")?.value ?? null,
+        };
+      }
+      $("detail").oninput = () => {
+        edits.set(r.id, read());
+        reviews.delete(r.id);
+        $("state").textContent = "Unsaved changes";
+        $("progress").textContent =
+          reviews.size + " of " + rows.length + " reviewed";
+        const label = $("list").querySelector(".active small");
+        label.textContent = label.textContent.replace(" ✓ reviewed", "");
+      };
+      $("save").onclick = () => {
+        edits.set(r.id, read());
+        reviews.set(r.id, read());
+        render();
+      };
+    }
+    $("search").oninput = render;
+    $("download").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob(
+          [
+            JSON.stringify(
+              { snapshot, reviews: [...reviews.values()] },
+              null,
+              2,
+            ),
+          ],
+          { type: "application/json" },
+        ),
+      );
+      a.download = "kelvin-reviews.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    render();
+  </script>
+</html>

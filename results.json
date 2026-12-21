@@ -1,0 +1,450 @@
+{
+  "snapshot": "2026-12-11T07:00:00+05:30",
+  "messages": [
+    {
+      "id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "subject": "Where is my technician?",
+      "body": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.",
+      "reference": "SR-40112",
+      "ticket": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "related": [
+        "m07",
+        "m15"
+      ],
+      "queue": "Priority",
+      "owner": "Dispatch",
+      "action": "Check the live technician assignment and contact history before giving an ETA.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "subject": "Refund",
+      "body": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.",
+      "reference": null,
+      "ticket": null,
+      "related": [],
+      "queue": "Review",
+      "owner": "Returns",
+      "action": "Look up the order and payment ledger. The service export cannot establish refund timing.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "subject": "washing machine leaking AGAIN",
+      "body": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [phone removed].",
+      "reference": "SR-39877",
+      "ticket": {
+        "ticket": "SR-39877",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-04",
+        "slot": "10:00-13:00"
+      },
+      "related": [],
+      "queue": "Priority",
+      "owner": "Service recovery",
+      "action": "Check repair history and arrange a supervisor callback. Review whether to reopen the case.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "subject": "technician kab aayega",
+      "body": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.",
+      "reference": "SR-40130",
+      "ticket": {
+        "ticket": "SR-40130",
+        "product": "Refrigerator",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null
+      },
+      "related": [],
+      "queue": "Draft",
+      "owner": "Service desk",
+      "action": "Verify the sender and refresh the ticket before using this draft.",
+      "draft": "11 Dec 2026, 07:00 IST ke record mein SR-40130 ke liye technician assign nahi hua tha. Visit ka time abhi confirm nahi hai.",
+      "auto_send": false
+    },
+    {
+      "id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "subject": "Status of my service request",
+      "body": "Hi, could you share the status of SR-40087? Thanks.",
+      "reference": "SR-40087",
+      "ticket": {
+        "ticket": "SR-40087",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "related": [],
+      "queue": "Draft",
+      "owner": "Service desk",
+      "action": "Verify the sender and refresh the ticket before using this draft.",
+      "draft": "Our 11 Dec 2026, 07:00 IST record for SR-40087 shows a visit scheduled for 12 Dec 2026, 14:00–17:00 IST.",
+      "auto_send": false
+    },
+    {
+      "id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "subject": "Invoice 2291 – payment reminder",
+      "body": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.",
+      "reference": null,
+      "ticket": null,
+      "related": [],
+      "queue": "Redirect",
+      "owner": "Accounts payable",
+      "action": "Route supplier correspondence to accounts for invoice verification.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "subject": "Re: Where is my technician?",
+      "body": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.",
+      "reference": "SR-40112",
+      "ticket": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "related": [
+        "m01",
+        "m15"
+      ],
+      "queue": "Priority",
+      "owner": "Dispatch",
+      "action": "Check the live technician assignment and contact history before giving an ETA.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "subject": "Warranty claim documents",
+      "body": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [ID removed]. Ticket SR-40141. Invoice also attached.",
+      "reference": "SR-40141",
+      "ticket": {
+        "ticket": "SR-40141",
+        "product": "Front-load washer",
+        "status": "awaiting_documents",
+        "visit_date": null,
+        "slot": null
+      },
+      "related": [],
+      "queue": "Priority",
+      "owner": "Privacy",
+      "action": "Identity document mentioned. Restrict access to the original and ask the privacy lead to review collection and retention.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "subject": "When will my service happen",
+      "body": "Ticket SR-40155. Please confirm the date.",
+      "reference": "SR-40155",
+      "ticket": {
+        "ticket": "SR-40155",
+        "product": "Dishwasher",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00"
+      },
+      "related": [],
+      "queue": "Draft",
+      "owner": "Service desk",
+      "action": "Verify the sender and refresh the ticket before using this draft.",
+      "draft": "Our 11 Dec 2026, 07:00 IST record for SR-40155 shows a visit scheduled for 15 Dec 2026, 10:00–13:00 IST.",
+      "auto_send": false
+    },
+    {
+      "id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "subject": "Status",
+      "body": "SR-40102 status please",
+      "reference": "SR-40102",
+      "ticket": {
+        "ticket": "SR-40102",
+        "product": "Chimney",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null
+      },
+      "related": [],
+      "queue": "Draft",
+      "owner": "Service desk",
+      "action": "Verify the sender and refresh the ticket before using this draft.",
+      "draft": "Our 11 Dec 2026, 07:00 IST record for SR-40102 shows we were waiting for a part. No visit date was listed.",
+      "auto_send": false
+    },
+    {
+      "id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "subject": "Burning smell from the microwave",
+      "body": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.",
+      "reference": null,
+      "ticket": null,
+      "related": [],
+      "queue": "Urgent",
+      "owner": "Product safety",
+      "action": "Possible appliance hazard. Alert the duty lead now and use the approved safety procedure. Do not give usage advice.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "subject": "Service request status",
+      "body": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.",
+      "reference": "SR-40099",
+      "ticket": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "related": [
+        "m22"
+      ],
+      "queue": "Priority",
+      "owner": "Dispatch",
+      "action": "Repeated contact. Check prior replies and coordinate one update after verifying the thread.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "subject": "Cancel my service request",
+      "body": "Please cancel SR-40126, I got it fixed locally.",
+      "reference": "SR-40126",
+      "ticket": {
+        "ticket": "SR-40126",
+        "product": "Top-load washer",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "related": [],
+      "queue": "Priority",
+      "owner": "Booking changes",
+      "action": "Verify the requester and check dispatch before changing the booking. No change has been made.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "subject": "Status update needed",
+      "body": "SR-4011 status please, booked on Monday.",
+      "reference": "SR-4011",
+      "ticket": null,
+      "related": [],
+      "queue": "Review",
+      "owner": "Support",
+      "action": "Ask for the full reference. Never guess a missing digit.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "subject": "Re: Re: Where is my technician?",
+      "body": "Third mail. SR-40112. I took the day off for this. Very disappointed.",
+      "reference": "SR-40112",
+      "ticket": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "related": [
+        "m01",
+        "m07"
+      ],
+      "queue": "Priority",
+      "owner": "Dispatch",
+      "action": "Check the live technician assignment and contact history before giving an ETA.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "subject": "Partnership",
+      "body": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.",
+      "reference": null,
+      "ticket": null,
+      "related": [],
+      "queue": "Redirect",
+      "owner": "Commercial",
+      "action": "Sales outreach. Move out of customer support without a service response.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "subject": "Technician visit",
+      "body": "My service SR-40144 - is it confirmed for tomorrow?",
+      "reference": "SR-40144",
+      "ticket": {
+        "ticket": "SR-40144",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "related": [],
+      "queue": "Draft",
+      "owner": "Service desk",
+      "action": "Verify the sender and refresh the ticket before using this draft.",
+      "draft": "Our 11 Dec 2026, 07:00 IST record for SR-40144 shows a visit scheduled for 12 Dec 2026, 14:00–17:00 IST.",
+      "auto_send": false
+    },
+    {
+      "id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "subject": "Refund status KH-77960",
+      "body": "Returned the air fryer last week. When will I get my money back?",
+      "reference": null,
+      "ticket": null,
+      "related": [],
+      "queue": "Review",
+      "owner": "Returns",
+      "action": "Look up the order and payment ledger. The service export cannot establish refund timing.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "subject": "Status",
+      "body": "Hi, SR-40118, any update?",
+      "reference": "SR-40118",
+      "ticket": {
+        "ticket": "SR-40118",
+        "product": "Water purifier",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00"
+      },
+      "related": [],
+      "queue": "Draft",
+      "owner": "Service desk",
+      "action": "Verify the sender and refresh the ticket before using this draft.",
+      "draft": "Our 11 Dec 2026, 07:00 IST record for SR-40118 shows a visit scheduled for 13 Dec 2026, 10:00–13:00 IST.",
+      "auto_send": false
+    },
+    {
+      "id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "subject": "Wrong technician behaviour",
+      "body": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?",
+      "reference": "SR-40093",
+      "ticket": {
+        "ticket": "SR-40093",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-10",
+        "slot": "10:00-13:00"
+      },
+      "related": [],
+      "queue": "Priority",
+      "owner": "Conduct",
+      "action": "Possible misconduct. Escalate privately to a supervisor for investigation, even if the job is closed.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "subject": "Service date?",
+      "body": "Ticket SR-40160, when is the visit?",
+      "reference": "SR-40160",
+      "ticket": null,
+      "related": [],
+      "queue": "Review",
+      "owner": "Support",
+      "action": "No unique export match. Verify the reference in the live system.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "subject": "Status please",
+      "body": "SR-40099 again. Is it tomorrow or not?",
+      "reference": "SR-40099",
+      "ticket": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "related": [
+        "m12"
+      ],
+      "queue": "Priority",
+      "owner": "Dispatch",
+      "action": "Repeated contact. Check prior replies and coordinate one update after verifying the thread.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "subject": "Geyser installation",
+      "body": "I want to book installation for a new geyser I bought from Amazon. How do I do that?",
+      "reference": null,
+      "ticket": null,
+      "related": [],
+      "queue": "Review",
+      "owner": "New bookings",
+      "action": "Check installation eligibility and the approved booking channel for this purchase.",
+      "draft": null,
+      "auto_send": false
+    },
+    {
+      "id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "subject": "service request",
+      "body": "sr 40133 kab hoga please batao",
+      "reference": "SR-40133",
+      "ticket": {
+        "ticket": "SR-40133",
+        "product": "Microwave",
+        "status": "scheduled",
+        "visit_date": "2026-12-14",
+        "slot": "14:00-17:00"
+      },
+      "related": [],
+      "queue": "Draft",
+      "owner": "Service desk",
+      "action": "Verify the sender and refresh the ticket before using this draft.",
+      "draft": "11 Dec 2026, 07:00 IST ke record mein SR-40133 ki visit 14 Dec 2026, 14:00–17:00 IST ke liye scheduled thi.",
+      "auto_send": false
+    }
+  ]
+}
